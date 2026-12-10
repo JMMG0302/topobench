@@ -1,0 +1,45 @@
+# =====================================================================
+# Geometry generation: the exact commands used for the dataset.
+# Original notebook cell, e.g.:
+#   !python batch_generate_structures_islands.py --num 25000 --N 80 --phi 0.40
+#           --out resultados_islands --dpi 200 --seed 101
+# All other options were left at their defaults (listed under `defaults`).
+#
+# The datasets are NOT regenerated for the re-run; this file documents how
+# they were made and lets anyone reproduce them.
+# =====================================================================
+families:
+  explosive: {num: 25000, seed: 202, out: resultados_explosive}  # 10,000 later simulated in COMSOL and used
+  islands:   {num: 25000, seed: 101, out: resultados_islands}    # 10,000 later simulated in COMSOL and used
+  solids:    {num: 10000, seed: 303, out: resultados_original}
+  max:       {num: 10000, seed: 777, out: resultados_max}
+  optimal:   {num: 10000, seed: 777, out: resultados_max}         # session V_solidos_max2_...
+
+  # "ave" sets (notebook ANN_Data_averation): optimal generator with another
+  # base geometry taken from the dataset. Bases identified with
+  # scripts/find_ave_base.py and confirmed by exact regeneration (Dec 7, 2026).
+  ave_1: {generator: optimal, num: 2000, seed: 777, out: resultados_ave, base: {regime: explosive, file: 1592_data.txt}}
+  ave_2: {generator: optimal, num: 2000, seed: 777, out: resultados_ave, base: {regime: solids,    file: 9481_data.txt}}
+  ave_3: {generator: optimal, num: 2000, seed: 777, out: resultados_ave, base: {regime: explosive, file: 5372_data.txt}}
+
+defaults:
+  N: 80
+  phi: 0.40
+  phi_tol: 0.01
+  K_max: 25
+  alpha: [1.0, 1.0, 1.0]
+  dpi: 200
+  post_radius: 1
+  post_pthr: 0.6
+  post_iter: 3
+  unique: true
+  retries: 30
+  min_hamming: 0.005
+  ref_cap: 200
+  ref_sample: 50
+  save_pi_vectors: true
+  pi_dims: [0, 1]
+  pi_bins: [32, 32]
+  pi_sigma: 0.01
+  pi_min_pers: 0.0
+  pi_round_dec: 6

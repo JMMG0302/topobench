@@ -1,0 +1,40 @@
+{
+  "descriptor": "SV",
+  "archive": "data_derived/descriptors/SV.npz",
+  "sha256": "23c921fb2c296ead3c6fd6acca7b392b80d148f35b9e8b65ad2b3f40f5afe9bc",
+  "shape": [
+    56000,
+    40
+  ],
+  "float32_lossless": true,
+  "n_geometries": 56000,
+  "per_regime": {
+    "explosive": 10000,
+    "islands": 10000,
+    "max": 10000,
+    "solids": 10000,
+    "optimal": 10000,
+    "ave_1": 2000,
+    "ave_2": 2000,
+    "ave_3": 2000
+  },
+  "n_errors": 0,
+  "errors": [],
+  "time": {
+    "elapsed_seconds": 24.8,
+    "workers": 23,
+    "cpu_seconds_per_geometry": 0.0102,
+    "estimated_single_core_hours_56000": 0.16
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "cpu_count": 24
+  },
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "gudhi": "3.11.0"
+  }
+}

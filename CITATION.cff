@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "From Persistence Diagrams to Convolutional Features: code and benchmark"
+type: software
+license: MIT
+authors:
+  - family-names: "Mogollon-Gonzalez"
+    given-names: "Juan Manuel"
+    affiliation: "University of Florida"
+  - family-names: "Restrepo-Flórez"
+    given-names: "Juan Manuel"
+    affiliation: "University of Florida"
+version: "1.0"
+preferred-citation:
+  type: article
+  title: "From Persistence Diagrams to Convolutional Features: A Review and Benchmark of Topological Vectorization and Fusion Strategies in Image-Based Learning"
+  authors:
+    - family-names: "Mogollon-Gonzalez"
+      given-names: "Juan Manuel"
+    - family-names: "Restrepo-Flórez"
+      given-names: "Juan Manuel"
+  journal: "Industrial & Engineering Chemistry Research"
+  year: 2026
+  status: submitted

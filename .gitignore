@@ -1,0 +1,27 @@
+# Large or machine-specific outputs: deposited on Zenodo, not on GitHub
+data_derived/
+results/**/weights.pt
+results/**/*.pth
+results/**/predictions.csv
+*.npy
+*.npz
+# ...except the fixed 80/20 split, which is part of the release
+!results/split/*.npz
+
+# Machine-specific paths (template: configs/paths.yaml)
+configs/paths.local.yaml
+
+# Work files of the training sessions
+results/smoke/
+results/**/_progress.json
+results/**/_progress.json.tmp
+results/**/_session.json
+results/progress_*.png
+results/train_log_*.txt
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+desktop.ini

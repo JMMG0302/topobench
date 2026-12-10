@@ -1,0 +1,17 @@
+Original SV      code reproduces dataset files: 160/160
+Original PL      code reproduces dataset files: 160/160
+Original ECC     code reproduces dataset files: 160/160
+Original ECB     code reproduces dataset files: 160/160
+Original PI_IMG  code reproduces dataset files: 160/160
+Corrected: Euler-Poincare consistency (Eq. 25 vs diagrams): 160/160
+Change original -> corrected SV     : median 0.72, max 1.65 (relative L2)
+Change original -> corrected PL     : median 0.88, max 4.94 (relative L2)
+Change original -> corrected ECC    : median 0.59, max 0.91 (relative L2)
+Change original -> corrected ECB    : median 0.32, max 0.68 (relative L2)
+Change original -> corrected PI_IMG : median 0.27, max 0.79 (relative L2)
+Recomputed SV      files correct: 160/160
+Recomputed PL      files correct: 160/160
+Recomputed ECC     files correct: 160/160
+Recomputed ECB     files correct: 160/160
+Recomputed PI_IMG  files correct: 160/160
+Recomputed PI_VEC  files correct: 160/160

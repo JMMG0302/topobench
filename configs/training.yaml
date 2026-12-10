@@ -1,0 +1,70 @@
+# =====================================================================
+# Training protocol for the re-run (decided Dec 7, 2026).
+#
+# One uniform rule for all three implementations:
+#   up to 200 epochs, early stopping with patience 50 on the validation
+#   MSE, and the weights of the best validation epoch are kept.
+#
+# Everything else is kept as in the original notebooks.
+# Changes with respect to the original runs are listed under `changes`.
+# =====================================================================
+seeds: [42, 43, 44, 45, 46]      # one full training per seed
+
+split:
+  test_size: 0.20                 # 80/20 random split of the pooled 56,000 samples
+  seed: 42                        # FIXED for all runs: every seed sees the same split
+  save_indices: true              # written once to results/split/split_seed42.npz
+
+data:
+  batch_size: 64
+  scale_vector_descriptors: true  # StandardScaler fit on the training set only
+  image_size: [80, 80]            # PNG -> grayscale, resize (method set per implementation), /255
+
+schedule:
+  max_epochs: 200
+  patience: 50                    # epochs without validation improvement before stopping
+  restore_best: true              # final model = best validation epoch
+  min_delta: 1.0e-4               # improvement threshold (as in implementation B)
+  loss: mse
+
+implementations:
+  A:                              # SV, ECC, PL
+    descriptors: [SV, ECC, PL]
+    optimizer: adam
+    lr: 1.0e-3
+    weight_decay: 0.0
+    grad_clip: null
+    image_resize: nearest         # PNG -> 80x80 resampling used in the notebooks
+    scale_descriptor: true        # StandardScaler on the descriptor (train fit)
+  B:                              # PI_VEC, ECB (batch normalization architectures)
+    descriptors: [PI_VEC, ECB]
+    optimizer: adam
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+    alpha_lr: 5.0e-4              # separate learning rate for the HYBRID weight alpha
+    grad_clip: 5.0
+    image_resize: nearest
+    scale_descriptor: true
+  C:                              # PI_IMG (2-channel persistence image through its own CNN)
+    descriptors: [PI_IMG]
+    optimizer: adam
+    lr: 1.0e-3
+    weight_decay: 0.0
+    grad_clip: null
+    image_resize: bicubic         # as in the original notebook of implementation C
+                                  # (Pillow's default resampling); decision Dec 10
+    scale_descriptor: false       # persistence images used as they are (each channel / max)
+                                  # C trains its own CNN-only model on the same bicubic images
+
+models: [cnn, tda, hybrid, pcnn, pinet, topocnn]
+
+changes:
+  - "A: 200 fixed epochs, last epoch kept -> max 200, patience 50, best epoch kept."
+  - "B: max 1000 epochs -> max 200 (patience 50 and best epoch unchanged)."
+  - "C: 50 fixed epochs (code said 200), last epoch kept -> max 200, patience 50, best epoch kept."
+  - "All: 5 seeds (42-46) instead of a single run; split fixed with seed 42."
+  - "All: models trained in separate runs, each re-seeded, instead of sharing one random stream."
+  - "All: the CNN-only model does not use the descriptor, so it is trained once per implementation and seed (not once per descriptor)."
+  - "C: geometry images resized with bicubic interpolation, as in the original notebook (A and B: nearest-neighbour); the persistence images are computed directly at 2 x 32 x 32 and are not resized."
+  - "All: improvement threshold 1e-4 on the validation MSE (implementation B's value) for early stopping."
+  - "C: has its own CNN-only model, trained on the same bicubic images as its fusion models."

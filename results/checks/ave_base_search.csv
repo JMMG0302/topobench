@@ -1,0 +1,10 @@
+session,candidate_base,pixel_difference_001,regeneration
+ave_1,<documents>/resultados_explosive/V_solidos_2026-02-18_13-46-15/txt/1592_data.txt,0.0184,IDENTICAL
+ave_1,<documents>/resultados_original/V_solidos_2026-02-24_11-05-17/txt/5476_data.txt,0.2955,0/3 identical
+ave_1,<documents>/resultados_original/V_solidos_2026-02-24_11-05-17/txt/9105_data.txt,0.3017,0/3 identical
+ave_2,<documents>/resultados_original/V_solidos_2026-02-24_11-05-17/txt/9481_data.txt,0.0366,IDENTICAL
+ave_2,<documents>/resultados_original/V_solidos_2026-02-24_11-05-17/txt/3670_data.txt,0.1327,0/3 identical
+ave_2,<documents>/resultados_original/V_solidos_2026-02-24_11-05-17/txt/4243_data.txt,0.1459,0/3 identical
+ave_3,<documents>/resultados_explosive/V_solidos_2026-02-18_13-46-15/txt/5372_data.txt,0.0955,IDENTICAL
+ave_3,<documents>/resultados_original/V_solidos_2026-02-24_11-05-17/txt/8020_data.txt,0.2553,0/3 identical
+ave_3,<documents>/resultados_original/V_solidos_2026-02-24_11-05-17/txt/6882_data.txt,0.2606,0/3 identical

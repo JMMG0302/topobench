@@ -1,0 +1,15 @@
+# Versions used for the re-run (training PC: Windows 11, NVIDIA RTX 4500 Ada,
+# CUDA 12.4), recorded by scripts/check_environment.py.
+#
+# PyTorch with CUDA 12.4 must come from the PyTorch index:
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+#   pip install -r requirements.txt
+numpy==2.3.5
+scipy==1.16.3
+scikit-learn==1.7.2
+pandas==2.3.3
+matplotlib==3.10.6
+pillow==12.0.0
+pyyaml==6.0.3
+torch==2.6.0
+gudhi==3.11.0   # cubical persistence for the descriptors (Stage 2)

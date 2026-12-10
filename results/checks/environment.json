@@ -1,0 +1,16 @@
+{
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26100-SP0",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "sklearn": "1.7.2",
+  "pandas": "2.3.3",
+  "matplotlib": "3.10.6",
+  "PIL": "12.0.0",
+  "yaml": "6.0.3",
+  "torch": "2.6.0+cu124",
+  "gudhi": "3.11.0",
+  "cuda_available": true,
+  "cuda_version": "12.4",
+  "gpu": "NVIDIA RTX 4500 Ada Generation"
+}

@@ -1,0 +1,73 @@
+{
+  "n_samples": 56000,
+  "n_train": 44800,
+  "n_val": 11200,
+  "per_folder": {
+    "explosive": {
+      "png_only": [
+        "24950"
+      ],
+      "n_png": 10001,
+      "n_txt": 10000,
+      "n_hd": 10000,
+      "n_used": 10000
+    },
+    "islands": {
+      "png_only": [],
+      "n_png": 10000,
+      "n_txt": 10000,
+      "n_hd": 10000,
+      "n_used": 10000
+    },
+    "max": {
+      "png_only": [],
+      "n_png": 10000,
+      "n_txt": 10000,
+      "n_hd": 10000,
+      "n_used": 10000
+    },
+    "solids": {
+      "png_only": [],
+      "n_png": 10000,
+      "n_txt": 10000,
+      "n_hd": 10000,
+      "n_used": 10000
+    },
+    "optimal": {
+      "png_only": [],
+      "n_png": 10000,
+      "n_txt": 10000,
+      "n_hd": 10000,
+      "n_used": 10000
+    },
+    "ave_1": {
+      "png_only": [],
+      "n_png": 2000,
+      "n_txt": 2000,
+      "n_hd": 2000,
+      "n_used": 2000
+    },
+    "ave_2": {
+      "png_only": [],
+      "n_png": 2000,
+      "n_txt": 2000,
+      "n_hd": 2000,
+      "n_used": 2000
+    },
+    "ave_3": {
+      "png_only": [],
+      "n_png": 2000,
+      "n_txt": 2000,
+      "n_hd": 2000,
+      "n_used": 2000
+    }
+  },
+  "hd_range": [
+    3.998808,
+    1359.152
+  ],
+  "pixels_differing_nearest_vs_bicubic_mean": 884.2182142857143,
+  "seconds": 538.2,
+  "dataset_file": "data_derived/dataset.npz",
+  "sha256": "1724d527919e8deb53647ea62988a99fddf4ce92cd9abf67fbe38ebe48c12979"
+}

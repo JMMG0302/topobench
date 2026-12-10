@@ -1,0 +1,57 @@
+{
+  "implementation": "B",
+  "descriptor": "ECB",
+  "model": "hybrid",
+  "seed": 42,
+  "r2_train": 0.9976696909243455,
+  "r2_val": 0.9887823278407217,
+  "rmse_train": 17.75601946971547,
+  "rmse_val": 39.41372954621104,
+  "best_epoch": 54,
+  "epochs_run": 104,
+  "stopped_early": true,
+  "best_val_mse": 1553.442138671875,
+  "alpha_final": 0.45435866713523865,
+  "parameters": 1909986,
+  "tda_dim": 80,
+  "time": {
+    "train_seconds": 951.2,
+    "mean_epoch_seconds": 9.145
+  },
+  "n_train": 44800,
+  "n_val": 11200,
+  "settings": {
+    "max_epochs": 200,
+    "patience": 50,
+    "min_delta": 0.0001,
+    "batch_size": 64,
+    "descriptors": [
+      "PI_VEC",
+      "ECB"
+    ],
+    "optimizer": "adam",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "alpha_lr": 0.0005,
+    "grad_clip": 5.0,
+    "image_resize": "nearest",
+    "scale_descriptor": true
+  },
+  "data": {
+    "descriptor_archive": "data_derived/descriptors/ECB.npz",
+    "scaler": "StandardScaler fit on training rows",
+    "split": "results/split/split_seed42.npz",
+    "dataset": "data_derived/dataset.npz",
+    "image_resize": "nearest"
+  },
+  "environment": {
+    "device": "cuda",
+    "gpu": "NVIDIA RTX 4500 Ada Generation",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "cudnn_deterministic": true,
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "platform": "Windows-11-10.0.26100-SP0"
+  }
+}

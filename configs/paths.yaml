@@ -1,0 +1,62 @@
+# =====================================================================
+# TEMPLATE of the machine-specific paths. Copy this file to
+# configs/paths.local.yaml (not tracked by git) and edit the copy;
+# the code reads paths.local.yaml when it exists.
+#
+# - `documents`: folder that holds the resultados_* session folders.
+# - `ann`:       folder that holds the first five HD (dissipation) folders.
+# - `regimes`:   the 8 data folders IN TRAINING ORDER. The order, together
+#                with the split seed, decides which samples go to validation.
+#                Do not reorder.
+#   * 5 families x 10,000 samples + 3 "ave" folders x 2,000 samples
+#     (the ave folders fill in dissipation values) = 56,000 samples.
+#   * hd.root = "ann" -> folder under `ann`; "session" -> folder inside
+#     the regime's own session folder.
+# =====================================================================
+documents: 'D:\topobench_data\Documents'
+ann:       'D:\topobench_data\ANN'
+
+# Topology-optimized base layout used by the "max" and "optimal" families
+topo_base_file: 'D:\topobench_data\COMSOL\Data\TopoData_processed.txt'
+
+# Root folder for newly generated sessions (scripts/01_generate.py)
+generation_root: 'D:\topobench_data\Documents'
+
+# Where new outputs of this repository are written (recomputed
+# descriptors, trained models, logs). Relative paths are taken from
+# the repository folder.
+outputs:
+  descriptors: 'data_derived'
+  results:     'results'
+
+regimes:
+  - name: explosive
+    session: 'resultados_explosive\V_solidos_2026-02-18_13-46-15'
+    hd: {root: ann, dir: 'Outputs_HD_2_explosive'}
+  - name: islands
+    session: 'resultados_islands\V_solidos_2026-02-18_13-43-11'
+    hd: {root: ann, dir: 'HD_2_islands'}
+  - name: max
+    session: 'resultados_max\V_solidos_2026-02-19_15-44-47'
+    hd: {root: ann, dir: 'HD_2_max'}
+  - name: solids
+    session: 'resultados_original\V_solidos_2026-02-24_11-05-17'
+    hd: {root: ann, dir: 'HeatDis_solids'}
+  - name: optimal
+    session: 'resultados_max\V_solidos_max2_2026-02-21_10-27-29'
+    hd: {root: ann, dir: 'HD_max2'}
+  - name: ave_1
+    session: 'resultados_ave\V_solidos_2026-03-05_10-09-21'
+    hd: {root: session, dir: 'HD_var'}
+  - name: ave_2
+    session: 'resultados_ave\V_solidos_2026-03-05_17-27-41'
+    hd: {root: session, dir: 'HD_var2'}
+  - name: ave_3
+    session: 'resultados_ave\V_solidos_2026-03-06_10-49-20'
+    hd: {root: session, dir: 'HD_ave3'}
+
+# Sub-folders inside every session folder
+subdirs:
+  geometry_txt: 'txt'     # x y v triplets, 80 x 80 grid (input to descriptors)
+  image_png:    'png'     # images read by the CNN branch
+  ecb_k2:       'euler_mod\k_2'   # ECB k = 2 files of the first submission (read only by descriptors/original)
