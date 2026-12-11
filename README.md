@@ -1,5 +1,7 @@
 # From Persistence Diagrams to Convolutional Features
 
+[![DOI](https://zenodo.org/badge/github/1491589581.svg)](https://doi.org/10.5281/zenodo.25068487)
+
 Code for the article *"From Persistence Diagrams to Convolutional Features: A
 Review and Benchmark of Topological Vectorization and Fusion Strategies in
 Image-Based Learning"*, J. M. Mogollon-Gonzalez and J. M. Restrepo-Flórez,
@@ -114,4 +116,7 @@ Code: MIT (`LICENSE`). Data and trained weights: CC BY 4.0 (`DATA_LICENSE.md`).
 
 ## Citation
 
-If you use this code, please cite the article (see `CITATION.cff`).
+If you use this code, please cite the article (see `CITATION.cff`). The code
+is archived on Zenodo: version 1.0, DOI
+[10.5281/zenodo.25068488](https://doi.org/10.5281/zenodo.25068488); all
+versions, DOI [10.5281/zenodo.25068487](https://doi.org/10.5281/zenodo.25068487).

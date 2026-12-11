@@ -11,6 +11,8 @@ authors:
     given-names: "Juan Manuel"
     affiliation: "University of Florida"
 version: "1.0"
+doi: "10.5281/zenodo.25068488"
+repository-code: "https://github.com/JMMG0302/topobench"
 preferred-citation:
   type: article
   title: "From Persistence Diagrams to Convolutional Features: A Review and Benchmark of Topological Vectorization and Fusion Strategies in Image-Based Learning"
